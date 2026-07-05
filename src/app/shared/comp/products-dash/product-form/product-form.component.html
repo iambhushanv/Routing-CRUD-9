@@ -1,41 +1,34 @@
-
 <div class="card">
     <div class="card-body">
         <h3>{{isInEditMode? 'Update Product': 'Add Product'}}</h3>
         <form [formGroup]="productForm" (ngSubmit)="onAdd()">
             <div class="form-group">
                 <label for="pname">Product Name*</label>
-                <input 
-                formControlName="pname"
-                type="text" class="form-control">
+                <input formControlName="pname" type="text" class="form-control">
+                <strong class="text-danger"
+                    *ngIf="formControls['pname'].touched && formControls['pname'].hasError('required')">
+                    Product Name is required field.
+                </strong>
             </div>
             <div class="form-group">
                 <label for="pname">Product Status*</label>
-                <select 
-                formControlName="pstatus"
-                type="text" class="form-control">
+                <select formControlName="pstatus" type="text" class="form-control">
                     <option value="In-Progress">In-Progress</option>
                     <option value="Dispatched">Dispatched</option>
                     <option value="Delivered">Delivered</option>
-            </select>
+                </select>
             </div>
             <div class="form-group">
                 <label for="pname">Product Can Return*</label>
-                <select 
-                formControlName="canReturn"
-                type="text" class="form-control">
-                <option value="1">Yes</option>    
-                <option value="0">No</option>    
-            </select>
+                <select formControlName="canReturn" type="text" class="form-control">
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
             </div>
-            <button
-            *ngIf="!isInEditMode"
-             mat-raised-button color="primary" class="btn-block" type="submit">Add Product</button>
-            <button
-            (click)="onUpdate()"
-            [disabled]="disableUpdateBtn"
-            *ngIf="isInEditMode"
-             mat-raised-button color="warn" class="btn-block" type="button">Update Product</button>
+            <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="btn-block" type="submit">Add
+                Product</button>
+            <button (click)="onUpdate()" [disabled]="disableUpdateBtn" *ngIf="isInEditMode" mat-raised-button
+                color="warn" class="btn-block" type="button">Update Product</button>
         </form>
     </div>
 </div>

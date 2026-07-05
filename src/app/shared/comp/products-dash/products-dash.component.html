@@ -9,6 +9,7 @@
         <ul class="list-group" *ngIf="getProductsArr.length > 0; else noProducts">
             <li class="list-group-item" 
             [routerLink]="product.pid"
+            routerLinkActive="active"
             [queryParams]="{cr : product.canReturn}"
             *ngFor="let product of getProductsArr; trackBy : trackByFun">
                 {{product.pname}}
@@ -29,7 +30,7 @@
         </ng-template>
     </div>
     <div class="col-md-8">
-        Product Details
+       <router-outlet></router-outlet>
     </div>
 </div>
   

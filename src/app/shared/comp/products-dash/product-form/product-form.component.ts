@@ -57,6 +57,10 @@ export class ProductFormComponent implements OnInit {
     }
   }
 
+   get formControls(){
+    return this.productForm.controls  
+  }
+
   patchData(){
     this.editId = this._route.snapshot.paramMap.get('id')!
     if(this.editId){
