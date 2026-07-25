@@ -96,7 +96,11 @@ export class ProductFormComponent implements OnInit {
       .subscribe({
         next: res => {
           this._snackBar.openSnackBar(res.msg)
-          this._router.navigate(['products'])
+          this.isInEditMode = false
+          this.productForm.reset()
+          this._router.navigate(['products', updatedObj.pid],
+            {queryParams : {cr : updatedObj.canReturn}}
+          )
         },
         error: err => {
           this._snackBar.openSnackBar(err.msg)
